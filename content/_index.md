@@ -1,6 +1,7 @@
 ---
 title: "Portafolio de Evidencias"
 description: "Paradigmas de Programación - Ian Daniel Tamayo Wilson"
+layout: "page"
 ---
 
 ## Índice de Contenidos
