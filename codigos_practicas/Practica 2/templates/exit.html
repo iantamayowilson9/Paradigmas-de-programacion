@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Registrar salida</h2>
+
+<form method="POST">
+    Ticket ID: <input name="ticket_id" required><br><br>
+    Horas simuladas: <input name="hours" required><br><br>
+
+    <button type="submit">Registrar salida</button>
+</form>
+
+{% endblock %}

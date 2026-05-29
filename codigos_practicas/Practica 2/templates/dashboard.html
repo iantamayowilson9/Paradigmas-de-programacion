@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Dashboard</title>
+</head>
+<body>
+    <h1>Estado del Estacionamiento</h1>
+
+    <p>Lugares libres: {{ free }}</p>
+    <p>Lugares ocupados: {{ occ }}</p>
+
+    <h2>Tickets activos</h2>
+    <ul>
+        {% for t in tickets %}
+            <li>Ticket #{{ t.get_id() }} - Vehículo: {{ t.get_vehicle().get_plate() }}</li>
+        {% endfor %}
+    </ul>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+</body>
+</html>

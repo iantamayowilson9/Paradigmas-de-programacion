@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Lot</title>
+</head>
+<body>
+    <h1>Simulador de Estacionamiento</h1>
+    <nav>
+        <a href="/">Dashboard</a> |
+        <a href="/entry">Registrar entrada</a> |
+        <a href="/exit">Registrar salida</a>
+    </nav>
+    <hr>
+
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>
