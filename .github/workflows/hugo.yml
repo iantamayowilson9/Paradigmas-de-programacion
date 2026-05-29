@@ -37,6 +37,11 @@ jobs:
       - name: Compilar el sitio optimizado
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Subir el paquete compilado
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
   deploy:
     environment:
       name: github-pages
