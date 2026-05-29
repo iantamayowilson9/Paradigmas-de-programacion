@@ -1,0 +1,54 @@
+name: Desplegar sitio de Hugo en GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código fuente del repositorio
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Configurar entorno de GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v4
+
+      - name: Instalar el motor de Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Compilar el sitio optimizado
+        run: hugo --gc --minify --baseURL "${{ steps:pages.outputs.base_url }}/"
+
+      - name: Subir empaquetado para el despliegue
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps:deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publicar de forma definitiva en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
