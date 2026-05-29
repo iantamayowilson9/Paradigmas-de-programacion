@@ -68,6 +68,7 @@ Para compilar y ejecutar la aplicación desde la terminal se utilizan las herram
 Bash
 stack build
 stack run
+
 4. Conclusiones
 La realización de esta práctica permitió establecer correctamente el ecosistema de desarrollo de Haskell en el sistema operativo mediante herramientas modernas como GHCup y Stack. El análisis de la aplicación TODO facilitó la comprensión práctica de conceptos fundamentales del paradigma funcional, tales como la clara separación entre funciones puras y acciones con efectos secundarios (I/O), la inmutabilidad de los datos y la expresividad de los tipos algebraicos para resolver problemas de software del mundo real.
 

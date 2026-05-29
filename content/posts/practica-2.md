@@ -77,25 +77,22 @@ Vehicle (superclase): Representa un vehículo genérico; sus atributos son placa
 3.1 Encapsulación
 Muestra cómo un método valida y protege el estado interno del objeto impidiendo manipulaciones inválidas:  
 
-
-Python
 def park(self, vehicle):
     if not self.is_available_for(vehicle):
         raise ValueError("Spot no disponible para este vehículo")
     self._occupied = True
     self._current_vehicle = vehicle
+
 3.2 Abstracción
 Se define una interfaz abstracta (clase base) que establece el contrato para el cálculo de cobros:  
 
-Python
 class RatePolicy:
     def calculate(self, hours: float, vehicle):
         raise NotImplementedError
+
 3.3 Composición
 La clase central ParkingLot modela una relación de composición al administrar la colección de lugares y el ciclo de vida de los tickets activos:  
 
-
-Python
 class ParkingLot:
     def __init__(self, spots, rate_policy):
         self._spots = spots
@@ -103,11 +100,10 @@ class ParkingLot:
         self._next_ticket_id = 1
         self._rate_policy = rate_policy
         self._total_revenue = 0
+
 3.4 Herencia / Subtipos
 Se definen jerarquías de clases especializadas que heredan propiedades comunes de la superclase reutilizando lógica:  
 
-
-Python
 class Vehicle:
     def __init__(self, plate: str, vtype: str):
         if not plate or "-" not in plate:
@@ -130,15 +126,14 @@ class Car(Vehicle):
 class Motorcycle(Vehicle):
     def __init__(self, plate: str):
         super().__init__(plate, "Motorcycle")
+
 3.5 Polimorfismo
 El cobro invoca la interfaz común sin necesidad de conocer qué algoritmo de cobro específico o tipo de vehículo se está procesando en tiempo de ejecución:  
 
-
-Python
 cost = self._rate_policy.calculate(hours, ticket.get_vehicle())
+
 4. Código Fuente (Módulos del Dominio)
 models/vehicle.py
-Python
 class Vehicle:
     def __init__(self, plate: str, vtype: str):
         if not plate or "-" not in plate:
@@ -161,8 +156,8 @@ class Car(Vehicle):
 class Motorcycle(Vehicle):
     def __init__(self, plate: str):
         super().__init__(plate, "Motorcycle")
+
 models/spot.py
-Python
 class ParkingSpot:
     def __init__(self, spot_id: str, allowed: str):
         self._spot_id = spot_id
@@ -191,8 +186,8 @@ class ParkingSpot:
 
     def get_id(self):
         return self._spot_id
+
 models/ticket.py
-Python
 from datetime import datetime
 
 class Ticket:
@@ -225,8 +220,8 @@ class Ticket:
 
     def is_active(self):
         return self.status == "ACTIVE"
+
 models/rates.py
-Python
 class RatePolicy:
     def calculate(self, hours: float, vehicle):
         raise NotImplementedError
@@ -250,7 +245,6 @@ class FlatRatePolicy(RatePolicy):
         return self.flat_amount
 
 models/parking_lot.py
-Python
 from datetime import datetime
 from .ticket import Ticket
 
