@@ -35,17 +35,12 @@ jobs:
           extended: true
 
       - name: Compilar el sitio optimizado
-        run: hugo --gc --minify --baseURL "${{ steps:pages.outputs.base_url }}/"
-
-      - name: Subir empaquetado para el despliegue
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps:deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
