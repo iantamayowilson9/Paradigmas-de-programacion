@@ -17,7 +17,7 @@ draft: false
 
 ---
 
-## Datos de Acceso al Portafolio Profesional
+## Datos de Acceso al Portafolio
 * **Repositorio / Portafolio en GitHub:** [https://github.com/iantamayowilson9/Paradigmas-de-programacion](https://github.com/iantamayowilson9/Paradigmas-de-programacion)
 * **Sitio Web en GitHub Pages:** [https://iantamayowilson9.github.io/Paradigmas-de-programacion/](https://iantamayowilson9.github.io/Paradigmas-de-programacion/)
 
