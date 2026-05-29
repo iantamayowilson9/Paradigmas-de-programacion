@@ -1,5 +1,7 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'Portafolio de Paradigmas de Programacion'
-theme = "ananke"
-paginate = 0
+baseURL = 'https://iantamayowilson9.github.io/Paradigmas-de-programacion/'
+languageCode = 'es-mx'
+title = 'Portafolio de Paradigmas de Programación'
+theme = 'ananke'
+
+[params]
+  disable_home_featured_output = true
